@@ -391,6 +391,8 @@ function sumTodayFragment(detailList) {
   const todayStr = formatDate(new Date())
   return detailList
     .filter(d => (d.createTime || '').indexOf(todayStr) === 0)
+    .filter(d => (d.fragmentCount || 0) > 0)
+    .filter(d => !d.reason || d.reason.indexOf('签到') !== -1)
     .reduce((sum, d) => sum + (d.fragmentCount || 0), 0)
 }
 
